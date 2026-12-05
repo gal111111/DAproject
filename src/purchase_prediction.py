@@ -1,11 +1,13 @@
 from pathlib import Path
 
 import pandas as pd
+from sklearn.base import clone
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
+    average_precision_score,
     confusion_matrix,
     f1_score,
     precision_score,
@@ -54,7 +56,7 @@ def build_models(preprocessor: ColumnTransformer) -> dict[str, Pipeline]:
     return {
         "Logistic Regression": Pipeline(
             steps=[
-                ("preprocess", preprocessor),
+                ("preprocess", clone(preprocessor)),
                 (
                     "model",
                     LogisticRegression(
@@ -67,7 +69,7 @@ def build_models(preprocessor: ColumnTransformer) -> dict[str, Pipeline]:
         ),
         "Decision Tree": Pipeline(
             steps=[
-                ("preprocess", preprocessor),
+                ("preprocess", clone(preprocessor)),
                 (
                     "model",
                     DecisionTreeClassifier(
@@ -80,7 +82,7 @@ def build_models(preprocessor: ColumnTransformer) -> dict[str, Pipeline]:
         ),
         "Random Forest": Pipeline(
             steps=[
-                ("preprocess", preprocessor),
+                ("preprocess", clone(preprocessor)),
                 (
                     "model",
                     RandomForestClassifier(
@@ -106,6 +108,7 @@ def evaluate_model(model: Pipeline, x_test: pd.DataFrame, y_test: pd.Series) -> 
         "recall": recall_score(y_test, y_pred, zero_division=0),
         "f1": f1_score(y_test, y_pred, zero_division=0),
         "roc_auc": roc_auc_score(y_test, y_proba),
+        "average_precision": average_precision_score(y_test, y_proba),
         "true_negative": tn,
         "false_positive": fp,
         "false_negative": fn,
@@ -282,7 +285,7 @@ def main() -> None:
     rf_importance = export_feature_importance(fitted_models["Random Forest"], x_train)
     rf_importance.to_csv(TABLES_DIR / "purchase_feature_importance.csv", index=False)
 
-    baseline_accuracy = 1 - y.mean()
+    baseline_accuracy = 1 - y_test.mean()
     best_model_name = metrics.iloc[0]["model"]
     write_report(metrics, baseline_accuracy, best_model_name)
 
