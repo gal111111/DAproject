@@ -186,6 +186,7 @@ Revenue
 | Recall | 真正会买的人里面，模型找出来了多少 |
 | F1 | Precision 和 Recall 的平衡 |
 | ROC-AUC | 模型区分购买和未购买的能力 |
+| Average precision | 汇总各个阈值下的精确率和召回率，便于评估稀少的购买事件 |
 
 ## 4. 模型对比
 
@@ -210,6 +211,7 @@ reports/tables/purchase_model_metrics.csv
 | Recall | {best["recall"]:.4f} |
 | F1 | {best["f1"]:.4f} |
 | ROC-AUC | {best["roc_auc"]:.4f} |
+| Average precision | {best["average_precision"]:.4f} |
 
 混淆矩阵：
 

@@ -46,6 +46,7 @@ Revenue
 | Recall | 真正会买的人里面，模型找出来了多少 |
 | F1 | Precision 和 Recall 的平衡 |
 | ROC-AUC | 模型区分购买和未购买的能力 |
+| Average precision | 汇总各个阈值下的精确率和召回率，便于评估稀少的购买事件 |
 
 ## 4. 模型对比
 
@@ -70,6 +71,7 @@ Random Forest
 | Recall | 0.8246 |
 | F1 | 0.6653 |
 | ROC-AUC | 0.9321 |
+| Average precision | 0.7322 |
 
 混淆矩阵：
 

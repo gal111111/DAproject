@@ -10,7 +10,9 @@ PROCESSED_DIR = ROOT / "data" / "processed"
 
 def load_retail() -> pd.DataFrame:
     csv_path = RAW_DIR / "online_retail.csv"
-    return pd.read_csv(csv_path, dtype={"InvoiceNo": str, "StockCode": str}) if csv_path.exists() else pd.read_excel(RAW_DIR / "Online Retail.xlsx")
+    if csv_path.exists():
+        return pd.read_csv(csv_path, dtype={"InvoiceNo": str, "StockCode": str})
+    return pd.read_excel(RAW_DIR / "Online Retail.xlsx")
 
 
 def load_shoppers() -> pd.DataFrame:
