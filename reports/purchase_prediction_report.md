@@ -33,7 +33,7 @@ Revenue
 这个数据集中，大多数会话没有购买。未购买占比约：
 
 ```text
-84.37%
+84.35%
 ```
 
 如果模型永远预测“不购买”，也能得到接近这个比例的准确率。但这种模型找不出真正会购买的人，所以业务价值很低。
@@ -46,6 +46,7 @@ Revenue
 | Recall | 真正会买的人里面，模型找出来了多少 |
 | F1 | Precision 和 Recall 的平衡 |
 | ROC-AUC | 模型区分购买和未购买的能力 |
+| Average precision | 汇总各个阈值下的精确率和召回率，便于评估稀少的购买事件 |
 
 ## 4. 模型对比
 
@@ -65,20 +66,21 @@ Random Forest
 
 | 指标 | 数值 |
 |---|---:|
-| Accuracy | 0.8783 |
-| Precision | 0.5838 |
-| Recall | 0.7749 |
-| F1 | 0.6659 |
-| ROC-AUC | 0.9298 |
+| Accuracy | 0.8701 |
+| Precision | 0.5575 |
+| Recall | 0.8246 |
+| F1 | 0.6653 |
+| ROC-AUC | 0.9321 |
+| Average precision | 0.7322 |
 
 混淆矩阵：
 
 | 类型 | 数量 |
 |---|---:|
-| True Negative，正确预测未购买 | 1848 |
-| False Positive，误判为购买 | 211 |
-| False Negative，漏掉真实购买 | 86 |
-| True Positive，正确预测购买 | 296 |
+| True Negative，正确预测未购买 | 1809 |
+| False Positive，误判为购买 | 250 |
+| False Negative，漏掉真实购买 | 67 |
+| True Positive，正确预测购买 | 315 |
 
 ## 5. 特征重要性
 

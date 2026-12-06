@@ -96,11 +96,7 @@ python3 -m venv .venv
 运行完整分析流程：
 
 ```bash
-.venv/bin/python src/data_cleaning.py
-.venv/bin/python src/eda_analysis.py
-.venv/bin/python src/rfm_analysis.py
-.venv/bin/python src/association_rules_analysis.py
-.venv/bin/python src/purchase_prediction.py
+bash scripts/run_all.sh
 ```
 
 启动 Dashboard：

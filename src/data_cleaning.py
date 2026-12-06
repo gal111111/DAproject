@@ -9,19 +9,23 @@ PROCESSED_DIR = ROOT / "data" / "processed"
 
 
 def load_retail() -> pd.DataFrame:
-    path = RAW_DIR / "Online Retail.xlsx"
-    return pd.read_excel(path)
+    csv_path = RAW_DIR / "online_retail.csv"
+    if csv_path.exists():
+        return pd.read_csv(csv_path, dtype={"InvoiceNo": str, "StockCode": str})
+    return pd.read_excel(RAW_DIR / "Online Retail.xlsx")
 
 
 def load_shoppers() -> pd.DataFrame:
-    path = RAW_DIR / "online_shoppers_intention.csv"
+    path = RAW_DIR / "online_shoppers.csv"
+    if not path.exists():
+        path = RAW_DIR / "online_shoppers_intention.csv"
     return pd.read_csv(path)
 
 
 def clean_retail_for_sales(retail: pd.DataFrame) -> pd.DataFrame:
     cleaned = retail.copy()
     cleaned["InvoiceNo"] = cleaned["InvoiceNo"].astype(str)
-    cleaned["InvoiceDate"] = pd.to_datetime(cleaned["InvoiceDate"])
+    cleaned["InvoiceDate"] = pd.to_datetime(cleaned["InvoiceDate"], format="mixed")
 
     cleaned = cleaned[~cleaned["InvoiceNo"].str.startswith("C")]
     cleaned = cleaned[cleaned["Quantity"] > 0]
